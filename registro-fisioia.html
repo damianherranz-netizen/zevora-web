@@ -240,6 +240,13 @@ input.error,select.error{border-color:var(--red)}
         </div>
       </div>
 
+<div style="background:#FFF8E1;border:2px dashed #F5A623;border-radius:10px;padding:14px 16px;margin:16px 0;text-align:center;color:#5A4300;font-size:0.9rem;line-height:1.5">
+  <div style="font-weight:700;margin-bottom:6px">🎁 No olvides tu mes gratis</div>
+  <div>En la pantalla de pago de Stripe, pulsa <strong>«Añadir código promocional»</strong> y escribe este código <u>antes de pagar</u>:</div>
+  <div style="margin-top:8px"><code id="codigo-mes" style="font-size:1.15rem;font-weight:800;letter-spacing:1px;background:#fff;border:1px solid #F5A623;border-radius:6px;padding:4px 10px">FISIO1MES</code>
+  <button type="button" onclick="copiarCodigoMes(this)" style="margin-left:8px;border:1px solid #F5A623;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;font-weight:600;color:#5A4300">Copiar código</button></div>
+  <div style="font-size:0.78rem;margin-top:8px;opacity:.85">Sin el código se cobra el primer mes. Con el código, el primer mes sale a 0 €.</div>
+</div>
       <button type="submit" class="btn-submit" id="btn-submit">
         <span id="btn-text">Continuar al pago — 49,99€/mes</span>
       </button>
@@ -499,5 +506,13 @@ document.addEventListener('DOMContentLoaded', function() {
   © 2026 ZEVORA Systems · hola@zevorasystems.com
 </div>
 
+<script>
+function copiarCodigoMes(btn){
+  var c=document.getElementById('codigo-mes').textContent.trim();
+  var ok=function(){btn.textContent='¡Copiado!';setTimeout(function(){btn.textContent='Copiar código';},2000);};
+  try{ navigator.clipboard.writeText(c).then(ok,function(){window.prompt('Copia el código:',c);}); }
+  catch(e){ window.prompt('Copia el código:',c); }
+}
+</script>
 </body>
 </html>

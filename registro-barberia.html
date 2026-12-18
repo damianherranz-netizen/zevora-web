@@ -71,7 +71,7 @@ body{font-family:var(--font);background:var(--surface);color:var(--text);min-hei
     </div>
     <div class="brand">Barber<span>IA</span></div>
     <div class="sub">by ZEVORA Systems</div>
-    <div class="tagline">Tu barbería en piloto automático · 19,99€/mes</div>
+    <div class="tagline">Tu barbería en piloto automático · 29,99€/mes</div>
   </div>
 
   <div class="step-indicator">
@@ -153,7 +153,7 @@ body{font-family:var(--font);background:var(--surface);color:var(--text);min-hei
     <div style="background:var(--surface3);border:1px solid var(--border2);border-radius:12px;padding:18px;margin-bottom:16px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <span style="font-size:15px;font-weight:700;color:var(--text)">BarberIA — Plan Base</span>
-        <span style="font-size:18px;font-weight:900;color:var(--red)">19,99€/mes</span>
+        <span style="font-size:18px;font-weight:900;color:var(--red)">29,99€/mes</span>
       </div>
       <div style="font-size:12px;color:var(--muted2);line-height:1.6">
         ✓ Agente IA en WhatsApp 24h<br>
@@ -162,16 +162,19 @@ body{font-family:var(--font);background:var(--surface);color:var(--text);min-hei
         ✓ Sin comisiones · Sin permanencia
       </div>
       <div style="margin-top:10px;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.2);border-radius:8px;padding:8px 12px;font-size:12px;color:#F1948A;font-weight:600;">
-        🎁 2 primeros meses completamente gratis
+        🎁 1 mes gratis con tu primera suscripción. En el pago con tarjeta, escribe el código <strong>BARBER1MES</strong>
       </div>
     </div>
-    <div class="form-group">
-      <label class="form-label">Código de cupón (opcional)</label>
-      <input type="text" class="form-input" id="cupon" placeholder="BIENVENIDA-BARBER2M" style="text-transform:uppercase">
-    </div>
+<div style="background:#FFF8E1;border:2px dashed #F5A623;border-radius:10px;padding:14px 16px;margin:16px 0;text-align:center;color:#5A4300;font-size:0.9rem;line-height:1.5">
+  <div style="font-weight:700;margin-bottom:6px">🎁 No olvides tu mes gratis</div>
+  <div>En la pantalla de pago de Stripe, pulsa <strong>«Añadir código promocional»</strong> y escribe este código <u>antes de pagar</u>:</div>
+  <div style="margin-top:8px"><code id="codigo-mes" style="font-size:1.15rem;font-weight:800;letter-spacing:1px;background:#fff;border:1px solid #F5A623;border-radius:6px;padding:4px 10px">BARBER1MES</code>
+  <button type="button" onclick="copiarCodigoMes(this)" style="margin-left:8px;border:1px solid #F5A623;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;font-weight:600;color:#5A4300">Copiar código</button></div>
+  <div style="font-size:0.78rem;margin-top:8px;opacity:.85">Sin el código se cobra el primer mes. Con el código, el primer mes sale a 0 €.</div>
+</div>
     <div style="display:flex;gap:10px;margin-top:4px">
       <button class="btn-primary" style="background:var(--surface3);color:var(--muted2);flex:0 0 80px" onclick="irPaso2()">← Volver</button>
-      <button class="btn-primary" style="flex:1" id="btn-pago" onclick="procesarRegistro()">Continuar al pago →</button>
+      <button class="btn-primary" style="flex:1" id="btn-pago" onclick="procesarRegistro()">Continuar al pago — 29,99€/mes</button>
     </div>
   </div>
 
@@ -259,7 +262,7 @@ async function procesarRegistro(){
     hora_apertura:   document.getElementById('hora-apertura').value,
     hora_cierre:     document.getElementById('hora-cierre').value,
     dias_apertura:   getDiasSeleccionados().join(','),
-    cupon:           document.getElementById('cupon').value.trim().toUpperCase() || 'BIENVENIDA-BARBER2M',
+    cupon:           '',
   };
 
   try {
@@ -275,12 +278,12 @@ async function procesarRegistro(){
     } else {
       mostrarError(data.error || 'Error al crear la sesión de pago. Inténtalo de nuevo.');
       btn.disabled = false;
-      btn.textContent = 'Continuar al pago →';
+      btn.textContent = 'Continuar al pago — 29,99€/mes';
     }
   } catch(e) {
     mostrarError('Error de conexión. Inténtalo de nuevo.');
     btn.disabled = false;
-    btn.textContent = 'Continuar al pago →';
+    btn.textContent = 'Continuar al pago — 29,99€/mes';
   }
 }
 </script>
@@ -288,5 +291,13 @@ async function procesarRegistro(){
 <div style="text-align:center;padding:12px;font-size:10px;color:rgba(255,255,255,0.25)">
   <a href="/politica-privacidad.pdf" target="_blank" style="color:rgba(255,255,255,0.3);text-decoration:none">Política de Privacidad</a> · © 2026 ZEVORA Systems
 </div>
+<script>
+function copiarCodigoMes(btn){
+  var c=document.getElementById('codigo-mes').textContent.trim();
+  var ok=function(){btn.textContent='¡Copiado!';setTimeout(function(){btn.textContent='Copiar código';},2000);};
+  try{ navigator.clipboard.writeText(c).then(ok,function(){window.prompt('Copia el código:',c);}); }
+  catch(e){ window.prompt('Copia el código:',c); }
+}
+</script>
 </body>
 </html>
