@@ -922,6 +922,7 @@ async function loadConsulta(){
     sessionStorage.setItem('psicoia_consulta_id', CONSULTA_ID);
     document.getElementById('sidebar-consulta').textContent = CONSULTA.nombre;
     document.title = 'PsicoIA — '+CONSULTA.nombre;
+    zvEstadoPago(CONSULTA,{nombre:'PsicoIA',soporte:'psicoia@zevorasystems.com',login:'login-psicoia.html',color:'#5B2C8D',pedirPortal:function(){return callFn('stripe-portal-psicoia',{});}});
     // Psicólogos selector
     var psicologos = CONSULTA.psicologos || [];
     if(psicologos.length > 1){
@@ -2102,5 +2103,80 @@ function abrirModalBaja(){ MOTIVO_BAJA=''; document.getElementById('modal-baja')
 </script>
 
 <div style="text-align:center;padding:12px;font-size:10px;color:var(--muted2)"><a href="/politica-privacidad.pdf" target="_blank" style="color:var(--purple);text-decoration:none">Política de Privacidad</a> · © 2026 ZEVORA Systems</div>
+<script>
+/* Estado de pago: aviso (impago < 15 dias) y bloqueo (impago >= 15 dias o cuenta inactiva).
+   El bloqueo real lo aplica la base de datos (RLS); esto solo muestra el mensaje al cliente. */
+var ZV_GRACIA_DIAS = 15;
+function zvEstadoPago(cuenta, cfg){
+  try{
+    if(!cuenta) return;
+    var DIA = 86400000, ahora = Date.now();
+    var desde = cuenta.impago_desde ? new Date(cuenta.impago_desde).getTime() : null;
+    var limite = desde ? desde + ZV_GRACIA_DIAS*DIA : null;
+    var bloqueada = cuenta.activo !== true || (limite !== null && ahora >= limite);
+    if(!bloqueada && desde === null) return;
+    var restantes = limite ? Math.max(0, Math.ceil((limite-ahora)/DIA)) : 0;
+    var fechaLimite = limite ? new Date(limite).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}) : '';
+    var color = cfg.color || '#B3261E';
+
+    function abrirPago(btn){
+      var txt = btn.textContent; btn.disabled = true; btn.textContent = 'Abriendo...';
+      cfg.pedirPortal().then(function(d){
+        var u = d && (d.pago_url || d.url);
+        if(u){ window.open(u,'_blank'); }
+        else { alert('No se pudo abrir el pago. Escribenos a '+cfg.soporte+' y lo resolvemos al momento.'); }
+      }).catch(function(){ alert('Error de conexion. Escribenos a '+cfg.soporte); })
+        .then(function(){ btn.disabled=false; btn.textContent=txt; });
+    }
+    function el(html){ var d=document.createElement('div'); d.innerHTML=html; return d.firstChild; }
+    var estiloBtn = 'background:#B3261E;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit';
+
+    if(bloqueada){
+      var motivo = (cuenta.activo !== true && desde === null)
+        ? 'Tu suscripcion de '+cfg.nombre+' esta inactiva, asi que el acceso y el servicio estan suspendidos.'
+        : 'Han pasado '+ZV_GRACIA_DIAS+' dias desde que no pudimos cobrar tu suscripcion de '+cfg.nombre+', asi que hemos suspendido el acceso y el servicio.';
+      var ov = el('<div id="zv-bloqueo" style="position:fixed;inset:0;z-index:2147483647;background:rgba(10,14,25,.96);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Arial,sans-serif">'+
+        '<div style="background:#fff;color:#1a1a2e;max-width:460px;width:100%;border-radius:14px;padding:32px;text-align:center">'+
+        '<div style="font-size:42px;margin-bottom:8px">&#128274;</div>'+
+        '<h2 style="margin:0 0 12px;font-size:21px">Acceso suspendido</h2>'+
+        '<p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#444">'+motivo+'</p>'+
+        '<p style="margin:0 0 22px;font-size:14px;line-height:1.6;color:#444">Tus datos siguen guardados. En cuanto el pago se complete, el acceso se reactiva automaticamente.</p>'+
+        '<button id="zv-pagar" style="'+estiloBtn+'">Pagar y reactivar</button>'+
+        '<p style="margin:18px 0 0;font-size:12px;color:#888">Ayuda: <a href="mailto:'+cfg.soporte+'" style="color:#888">'+cfg.soporte+'</a> &middot; <a href="#" id="zv-salir" style="color:#888">Cerrar sesion</a></p>'+
+        '</div></div>');
+      document.body.appendChild(ov);
+      document.body.style.overflow = 'hidden';
+      document.getElementById('zv-pagar').onclick = function(){ abrirPago(this); };
+      document.getElementById('zv-salir').onclick = function(e){ e.preventDefault(); try{ sessionStorage.clear(); }catch(x){} window.location.href = cfg.login; };
+      return;
+    }
+
+    // Aviso (dentro del plazo): barra fija arriba + ventana emergente una vez por sesion
+    var msg = 'No hemos podido cobrar tu suscripcion. Te quedan '+restantes+(restantes===1?' dia':' dias')+' (hasta el '+fechaLimite+') para actualizar tu tarjeta; despues se bloqueara el acceso.';
+    var barra = el('<div id="zv-aviso" style="position:fixed;top:0;left:0;right:0;z-index:2147483000;background:#B3261E;color:#fff;padding:9px 14px;font:600 13px Arial,sans-serif;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center"><span>&#9888;&#65039; '+msg+'</span><button id="zv-pagar-b" style="background:#fff;color:#B3261E;border:0;border-radius:6px;padding:6px 14px;font:700 12px Arial,sans-serif;cursor:pointer">Pagar / actualizar tarjeta</button></div>');
+    document.body.appendChild(barra);
+    document.body.style.paddingTop = (barra.offsetHeight||44)+'px';
+    document.getElementById('zv-pagar-b').onclick = function(){ abrirPago(this); };
+
+    var clave = 'zv_aviso_pago_visto';
+    var visto = false; try{ visto = sessionStorage.getItem(clave)==='1'; }catch(x){}
+    if(!visto){
+      try{ sessionStorage.setItem(clave,'1'); }catch(x){}
+      var m = el('<div id="zv-modal" style="position:fixed;inset:0;z-index:2147483600;background:rgba(10,14,25,.75);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Arial,sans-serif">'+
+        '<div style="background:#fff;color:#1a1a2e;max-width:440px;width:100%;border-radius:14px;padding:28px;text-align:center">'+
+        '<div style="font-size:38px;margin-bottom:6px">&#9888;&#65039;</div>'+
+        '<h2 style="margin:0 0 10px;font-size:19px">Pago rechazado: actualiza tu tarjeta</h2>'+
+        '<p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#444">No hemos podido cobrar tu suscripcion de '+cfg.nombre+'. Suele ser una tarjeta caducada o sin saldo.</p>'+
+        '<p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#444">Tu servicio sigue funcionando. Tienes hasta el <strong>'+fechaLimite+'</strong> ('+restantes+(restantes===1?' dia':' dias')+'); despues se bloqueara el acceso y el servicio.</p>'+
+        '<button id="zv-pagar-m" style="'+estiloBtn+'">Pagar ahora / actualizar tarjeta</button>'+
+        '<div><a href="#" id="zv-luego" style="display:inline-block;margin-top:14px;font-size:12px;color:#888">Recordarmelo mas tarde</a></div>'+
+        '</div></div>');
+      document.body.appendChild(m);
+      document.getElementById('zv-pagar-m').onclick = function(){ abrirPago(this); };
+      document.getElementById('zv-luego').onclick = function(e){ e.preventDefault(); m.parentNode.removeChild(m); };
+    }
+  }catch(e){ console.error('zvEstadoPago', e); }
+}
+</script>
 </body>
 </html>
