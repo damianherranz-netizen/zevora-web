@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://zevorasystems.com/privacidad.html" />
+<title>Política de Privacidad — ZEVORA Systems</title>
+<meta name="description" content="Política de privacidad de ZEVORA Systems (ReservIA, FisioIA, PsicoIA y BarberIA): qué datos tratamos, para qué, con quién y cómo ejercer tus derechos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B1F3A;
+  --green:#00C896;
+  --green-dim:rgba(0,200,150,0.08);
+  --border:rgba(0,200,150,0.15);
+  --text:#0C1E2A;
+  --muted:#4A6472;
+  --bg:#F5FAFA;
+  --white:#FFFFFF;
+  --font:'Bricolage Grotesque',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+nav{background:var(--navy);padding:1rem 6%;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font);font-size:1.2rem;font-weight:800;color:white;text-decoration:none}
+.nav-logo span{color:var(--green)}
+.nav-back{font-size:0.85rem;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.2s}
+.nav-back:hover{color:var(--green)}
+.hero{background:var(--navy);padding:4rem 6% 3rem;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,200,150,0.1);border:1px solid var(--border);border-radius:100px;padding:5px 14px;font-size:0.72rem;font-weight:700;color:var(--green);margin-bottom:1.5rem;letter-spacing:0.08em;text-transform:uppercase}
+.hero h1{font-family:var(--font);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:800;color:white;letter-spacing:-0.02em;margin-bottom:1rem}
+.hero p{color:rgba(255,255,255,0.55);font-size:1rem;max-width:520px;margin:0 auto;font-weight:300}
+.container{max-width:760px;margin:0 auto;padding:4rem 6%}
+.card{background:var(--white);border:1px solid rgba(0,200,150,0.12);border-radius:16px;padding:2rem;margin-bottom:1.5rem;box-shadow:0 4px 20px rgba(11,31,58,0.06)}
+.card-title{font-family:var(--font);font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.card-title .icon{width:36px;height:36px;background:var(--green-dim);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.card p{font-size:0.9rem;color:var(--muted);line-height:1.75;margin-bottom:0.8rem}
+.card p:last-child{margin-bottom:0}
+.steps{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:0.5rem}
+.steps li{display:flex;align-items:flex-start;gap:12px;font-size:0.88rem;color:var(--text);line-height:1.6}
+.step-num{width:24px;height:24px;background:var(--green);color:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:800;flex-shrink:0;margin-top:1px}
+.highlight{background:var(--green-dim);border:1px solid var(--border);border-radius:8px;padding:12px 16px;font-size:0.88rem;color:var(--navy);font-weight:500;margin-top:1rem}
+.highlight a{color:var(--green);text-decoration:none;font-weight:700}
+.highlight a:hover{text-decoration:underline}
+.form-section{background:var(--white);border:2px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.form-section::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#00C896,#4ADE80)}
+.form-section h2{font-family:var(--font);font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:1.5rem}
+.form-group{margin-bottom:1.2rem}
+.form-label{display:block;font-size:0.82rem;font-weight:600;color:var(--navy);margin-bottom:6px;letter-spacing:0.02em}
+.form-input{width:100%;padding:10px 14px;border:1px solid rgba(11,31,58,0.15);border-radius:8px;font-size:0.9rem;font-family:var(--font-body);color:var(--text);background:var(--bg);transition:border-color 0.2s;outline:none}
+.form-input:focus{border-color:var(--green)}
+textarea.form-input{resize:vertical;min-height:100px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.btn-submit{width:100%;background:linear-gradient(135deg,#00C896,#4ADE80);color:var(--navy);border:none;border-radius:10px;padding:14px;font-size:0.95rem;font-weight:800;cursor:pointer;font-family:var(--font);transition:all 0.2s;margin-top:0.5rem}
+.btn-submit:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,200,150,0.3)}
+.success-msg{display:none;background:var(--green-dim);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;font-size:0.9rem;color:var(--navy);font-weight:500;margin-top:1rem}
+.timeline{display:flex;flex-direction:column;gap:0}
+.timeline-item{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid rgba(11,31,58,0.06)}
+.timeline-item:last-child{border-bottom:none}
+.timeline-dot{width:10px;height:10px;background:var(--green);border-radius:50%;margin-top:6px;flex-shrink:0}
+.timeline-content h4{font-size:0.88rem;font-weight:700;color:var(--navy);margin-bottom:2px}
+.timeline-content p{font-size:0.82rem;color:var(--muted)}
+footer{background:var(--navy);padding:1.5rem 6%;text-align:center;border-top:1px solid rgba(0,200,150,0.1)}
+footer p{font-size:0.78rem;color:rgba(255,255,255,0.3)}
+footer a{color:var(--green);text-decoration:none}
+@media(max-width:600px){
+  .form-row{grid-template-columns:1fr}
+  .container{padding:2rem 5%}
+}
+
+.doc{max-width:900px;margin:0 auto;padding:2.5rem 6% 4rem}
+.doc h2{font-family:var(--font);font-size:1.25rem;font-weight:800;color:var(--navy);margin:2.2rem 0 0.8rem;padding-bottom:6px;border-bottom:2px solid var(--border)}
+.doc h3{font-family:var(--font);font-size:1rem;font-weight:700;color:var(--navy);margin:1.3rem 0 0.5rem}
+.doc p{font-size:0.92rem;color:#2C4250;line-height:1.75;margin-bottom:0.8rem}
+.doc ul{margin:0.3rem 0 1rem 1.3rem;font-size:0.92rem;color:#2C4250;line-height:1.7}
+.doc li{margin-bottom:4px}
+.doc a{color:#007A5C;font-weight:600}
+.doc table{width:100%;border-collapse:collapse;margin:0.6rem 0 1.2rem;font-size:0.84rem}
+.doc th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+.doc td{padding:8px 10px;border-bottom:1px solid rgba(11,31,58,0.1);vertical-align:top;color:#2C4250}
+.doc tr:nth-child(even) td{background:rgba(0,200,150,0.04)}
+.aviso{background:var(--green-dim);border:1px solid var(--border);border-left:4px solid var(--green);border-radius:8px;padding:12px 16px;margin:1rem 0;font-size:0.88rem;color:var(--navy)}
+.aviso.salud{background:#FFF4F2;border-color:#F0C7C0;border-left-color:#C0392B}
+.meta{font-size:0.8rem;color:var(--muted)}
+footer{background:var(--navy);color:rgba(255,255,255,0.55);text-align:center;padding:2rem 6%;font-size:0.8rem}
+footer a{color:rgba(255,255,255,0.75);margin:0 10px;text-decoration:none}
+@page{size:A4;margin:16mm 14mm}@media print{nav,footer,.hero{display:none}.doc{padding:0;max-width:none}.doc h2{break-after:avoid}.doc table,.aviso{break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="/">ZEVORA <span>Systems</span></a>
+  <a class="nav-back" href="/">← Volver al inicio</a>
+</nav>
+<div class="hero">
+  <div class="hero-badge">PRIVACIDAD</div>
+  <h1>Política de Privacidad</h1>
+  <p>ReservIA · FisioIA · PsicoIA · BarberIA</p>
+</div>
+
+<div class="doc">
+<p class="meta">Versión 3.3 · Última actualización: 18 de diciembre de 2026 · Sustituye a la versión 3.2</p>
+<p>Esta Política de Privacidad explica cómo se tratan los datos personales en los servicios <strong>ReservIA, FisioIA, PsicoIA y BarberIA</strong> (en conjunto, «ZEVORA Systems»), accesibles desde zevorasystems.com. Cumple el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD). Está escrita para que se entienda: si algo no está claro, escríbenos a <a href="mailto:hola@zevorasystems.com">hola@zevorasystems.com</a>.</p>
+
+<h2 id="s1">1. Responsable del tratamiento</h2>
+<table>
+<tr><td style="width:34%"><strong>Titular</strong></td><td>Damián Miguel Herranz Rincón, que presta los servicios bajo el nombre comercial ZEVORA Systems</td></tr>
+<tr><td><strong>NIF</strong></td><td>70830256P</td></tr>
+<tr><td><strong>Domicilio</strong></td><td>Calle José Antonio, 1, BJ 3, 05240 Navalperal de Pinares, Ávila, España</td></tr>
+<tr><td><strong>Contacto y privacidad</strong></td><td><a href="mailto:hola@zevorasystems.com">hola@zevorasystems.com</a></td></tr>
+<tr><td><strong>Web</strong></td><td>zevorasystems.com</td></tr>
+</table>
+<p>Si en el futuro la actividad pasa a ser prestada por una sociedad (por ejemplo, una sociedad limitada), te lo comunicaremos por email con antelación y actualizaremos esta política indicando la nueva identidad del responsable (véase el apartado 13).</p>
+
+<h2 id="s2">2. Dos papeles distintos: responsable y encargado</h2>
+<ul>
+<li><strong>Somos Responsables</strong> de los datos de las personas que contratan ZEVORA (propietarios de negocios, clínicas y consultas) y de los visitantes de la web.</li>
+<li><strong>Somos Encargados del Tratamiento</strong> de los datos de los pacientes y clientes finales de cada negocio. El Responsable es el propio negocio, y nosotros tratamos esos datos únicamente siguiendo sus instrucciones y para prestarle el servicio. Si el negocio necesita formalizar el contrato de encargo del artículo 28 del RGPD, puede solicitárnoslo en hola@zevorasystems.com.</li>
+</ul>
+
+<h2 id="s3">3. Datos personales que tratamos</h2>
+<h3>3.1 Clientes de ZEVORA (propietarios de negocio)</h3>
+<ul>
+<li>Nombre, apellidos y nombre comercial; email de contacto y facturación; teléfono.</li>
+<li>Datos de pago, procesados por Stripe. No almacenamos datos de tarjeta.</li>
+<li>Datos de configuración del servicio: horarios, aforo, profesionales, aseguradoras.</li>
+<li>Datos de facturación: NIF/CIF y dirección fiscal.</li>
+<li>Número de colegiado (FisioIA y PsicoIA).</li>
+<li>Estado de la suscripción (activa, pago pendiente o baja), necesario para aplicar nuestra política de impagos.</li>
+</ul>
+<h3>3.2 Pacientes y clientes finales del negocio</h3>
+<ul>
+<li>Nombre, apellidos, teléfono y email (para confirmaciones y recordatorios).</li>
+<li>Información clínica en FisioIA y PsicoIA: zona de tratamiento, diagnóstico, alergias, historial de sesiones, póliza y aseguradora.</li>
+<li>Datos de salud mental (solo PsicoIA): notas clínicas, diagnósticos CIE-10 e historial de sesiones.</li>
+<li>Historial de citas, reservas y bonos.</li>
+<li>Contenido de los mensajes intercambiados con el asistente de WhatsApp y el número de teléfono desde el que escriben.</li>
+</ul>
+<h3>3.3 Datos obtenidos de Meta (WhatsApp Business Platform)</h3>
+<p>Cuando un negocio conecta su número de WhatsApp a ZEVORA mediante el asistente oficial de Meta (<em>Registro integrado</em>), recibimos y guardamos:</p>
+<ul>
+<li>El identificador de la cuenta de WhatsApp Business (WABA) y del número de teléfono, y el número en formato legible.</li>
+<li>Un <strong>token de acceso</strong> que autoriza a ZEVORA a enviar y recibir mensajes en nombre de ese negocio.</li>
+<li>Los mensajes recibidos y enviados a través de ese número, su estado de entrega y el número de teléfono de quien escribe.</li>
+</ul>
+<p>Solicitamos únicamente los permisos <code>whatsapp_business_management</code> (gestionar la cuenta de WhatsApp del negocio) y <code>whatsapp_business_messaging</code> (enviar y recibir mensajes). <strong>No accedemos a tu perfil personal de Facebook, a tus amigos ni a tus contactos.</strong></p>
+<div class="aviso"><strong>Uso limitado.</strong> Los datos obtenidos de Meta se usan solo para prestar el servicio contratado por el negocio (atender mensajes, gestionar citas y enviar recordatorios). No los usamos para publicidad, no los vendemos ni los cedemos, y no los usamos para entrenar modelos de inteligencia artificial.</div>
+<p>El negocio puede desconectar WhatsApp o retirar el acceso de ZEVORA en cualquier momento desde la configuración de su cuenta de Meta (Meta Business / WhatsApp Manager). Al darse de baja, eliminamos el token y los datos de la conexión en el plazo indicado en el apartado 6.</p>
+<h3>3.4 Visitantes de la web</h3>
+<p>Datos técnicos anonimizados (IP, navegador, páginas visitadas) con fines estadísticos.</p>
+
+<h2 id="s4">4. Finalidad y base jurídica</h2>
+<table>
+<tr><th>Finalidad</th><th>Base jurídica</th><th>Servicio</th></tr>
+<tr><td>Gestión del contrato, suscripción y facturación</td><td>Ejecución de contrato (art. 6.1.b RGPD)</td><td>Todos</td></tr>
+<tr><td>Prestación del servicio de automatización (agenda, asistente de WhatsApp)</td><td>Ejecución de contrato (art. 6.1.b)</td><td>Todos</td></tr>
+<tr><td>Historial clínico de fisioterapia</td><td>Consentimiento explícito del paciente recabado por la clínica (art. 9.2.a)</td><td>FisioIA</td></tr>
+<tr><td>Historial clínico de psicología</td><td>Consentimiento explícito (art. 9.2.a)</td><td>PsicoIA</td></tr>
+<tr><td>Partes para mutuas y aseguradoras</td><td>Obligación legal / ejecución de contrato (art. 6.1.b y c)</td><td>FisioIA · PsicoIA</td></tr>
+<tr><td>Recordatorios de cita o reserva</td><td>Ejecución del servicio solicitado por el cliente final (art. 6.1.b)</td><td>Todos</td></tr>
+<tr><td>Seguimiento entre sesiones</td><td>Consentimiento expreso (art. 6.1.a)</td><td>PsicoIA</td></tr>
+<tr><td>Comunicaciones comerciales</td><td>Consentimiento expreso (art. 6.1.a)</td><td>Todos</td></tr>
+<tr><td>Obligaciones fiscales y contables</td><td>Obligación legal (art. 6.1.c)</td><td>Todos</td></tr>
+<tr><td>Seguridad, prevención del fraude y suspensión por impago</td><td>Interés legítimo (art. 6.1.f)</td><td>Todos</td></tr>
+<tr><td>Estadísticas anonimizadas</td><td>Interés legítimo (art. 6.1.f)</td><td>Todos</td></tr>
+</table>
+
+<h2 id="s5">5. Destinatarios y transferencias internacionales</h2>
+<table>
+<tr><th>Proveedor</th><th>Para qué</th><th>Ubicación</th></tr>
+<tr><td>Supabase</td><td>Base de datos y autenticación</td><td>UE (Irlanda)</td></tr>
+<tr><td>Stripe</td><td>Cobros y suscripciones</td><td>EE. UU. / UE</td></tr>
+<tr><td>Resend</td><td>Emails transaccionales</td><td>EE. UU.</td></tr>
+<tr><td>Groq</td><td>Motor de inteligencia artificial que redacta las respuestas del asistente</td><td>EE. UU.</td></tr>
+<tr><td>Meta (WhatsApp Business Platform)</td><td>Envío y recepción de mensajes de WhatsApp</td><td>EE. UU. / UE</td></tr>
+<tr><td>Google Calendar</td><td>Sincronización de agenda, solo si el negocio la conecta</td><td>UE / EE. UU.</td></tr>
+<tr><td>Twilio y ElevenLabs</td><td>Telefonía y voz sintética del canal de voz (función en beta)</td><td>EE. UU. / UE</td></tr>
+<tr><td>Vercel</td><td>Alojamiento de la web</td><td>EE. UU. / UE</td></tr>
+</table>
+<p>Para las transferencias fuera del Espacio Económico Europeo se utilizan cláusulas contractuales tipo y, cuando el proveedor está certificado, el Marco de Privacidad de Datos UE-EE. UU. Meta actúa además como responsable independiente del tratamiento que realiza WhatsApp según sus propias políticas.</p>
+<div class="aviso"><strong>Asistente de IA.</strong> Para responder a un cliente final por WhatsApp, enviamos a Groq el contenido del mensaje y el contexto necesario para gestionar la cita: nombre, historial de citas y bonos, y datos de contacto del negocio. En FisioIA el contexto puede incluir además la zona de tratamiento, el diagnóstico previo y las notas del fisioterapeuta registradas en la ficha. En PsicoIA no se envían notas clínicas ni diagnósticos al proveedor de IA, pero sí lo que el propio paciente escribe en sus mensajes. No utilizamos estos datos para entrenar modelos de inteligencia artificial. El asistente organiza citas y no toma decisiones con efectos jurídicos sobre las personas; en cualquier momento se puede contactar directamente con el negocio.</div>
+<p>No vendemos, alquilamos ni cedemos datos personales a terceros con fines comerciales.</p>
+
+<h2 id="s6">6. Plazos de conservación</h2>
+<table>
+<tr><th>Tipo de dato</th><th>Plazo</th></tr>
+<tr><td>Clientes activos</td><td>Durante la relación contractual</td></tr>
+<tr><td>Datos del negocio, historiales clínicos, token y datos de conexión de WhatsApp tras la baja</td><td>Los eliminamos como máximo 30 días después de la baja o de tu solicitud de supresión</td></tr>
+<tr><td>Facturas y datos fiscales</td><td>El plazo exigido por la normativa fiscal y mercantil (hasta 6 años)</td></tr>
+<tr><td>Registros de email</td><td>Hasta 1 año</td></tr>
+<tr><td>Datos de navegación web</td><td>Hasta 13 meses (anonimizados)</td></tr>
+<tr><td>Solicitudes de derechos RGPD</td><td>3 años</td></tr>
+</table>
+<p>Puedes pedir la eliminación de tus datos en cualquier momento en <a href="/eliminar-datos">zevorasystems.com/eliminar-datos</a> o por email. Los pacientes y clientes finales deben dirigirse primero al negocio, que es su Responsable; nosotros ejecutamos la supresión que el negocio nos indique.</p>
+
+<h2 id="s7">7. Tus derechos</h2>
+<p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad, a no ser objeto de decisiones basadas únicamente en tratamiento automatizado, y a retirar el consentimiento en cualquier momento. Escribe a <a href="mailto:hola@zevorasystems.com">hola@zevorasystems.com</a> indicando tu nombre y el derecho que quieres ejercer; si es necesario para verificar tu identidad, te pediremos un documento que la acredite. Respondemos en un máximo de un mes. Puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
+
+<h2 id="s8">8. Medidas de seguridad</h2>
+<ul>
+<li>Cifrado HTTPS/TLS en todas las comunicaciones y cifrado en reposo en la base de datos del proveedor (Supabase, UE — Irlanda).</li>
+<li>Aislamiento de datos entre clientes mediante políticas de seguridad a nivel de fila (Row Level Security): cada negocio, clínica o consulta accede solo a sus datos. Revisamos periódicamente estos controles.</li>
+<li>Autenticación con caducidad de sesión; los datos de facturación solo pueden modificarse desde los servicios del sistema, no desde el navegador del usuario.</li>
+<li>Pagos exclusivamente por Stripe, con certificación PCI DSS nivel 1.</li>
+<li>Copias de seguridad automáticas del proveedor.</li>
+<li>Notificación de brechas de seguridad a la AEPD en un máximo de 72 horas cuando proceda.</li>
+</ul>
+
+<h2 id="s9">9. Disposiciones específicas para FisioIA — datos de salud</h2>
+<div class="aviso salud"><strong>Aviso importante.</strong> Los datos de salud son datos especialmente protegidos (artículo 9 del RGPD) y su tratamiento requiere el consentimiento explícito del paciente.</div>
+<p><strong>Responsabilidades de la clínica:</strong></p>
+<ul>
+<li>Obtener el consentimiento expreso de cada paciente antes de introducir sus datos.</li>
+<li>Informar a los pacientes del uso de sistemas informatizados y de un asistente de inteligencia artificial para la gestión de citas, incluido el envío a un proveedor de IA en EE. UU. de los datos de la ficha indicados en el apartado 5.</li>
+<li>Garantizar que los datos sean exactos, custodiar las credenciales y notificar a ZEVORA cualquier brecha en 24 horas.</li>
+</ul>
+<p><strong>Responsabilidades de ZEVORA:</strong> tratar los datos según las instrucciones de la clínica, no cederlos a terceros salvo los indicados en el apartado 5, mantener las medidas del apartado 8 y eliminar los datos del paciente en un máximo de 30 días tras la baja.</p>
+
+<h2 id="s10">10. Disposiciones específicas para PsicoIA — salud mental</h2>
+<div class="aviso salud"><strong>Categoría especial de datos.</strong> Los datos de salud mental requieren consentimiento explícito, libre, específico e inequívoco del paciente.</div>
+<h3>10.1 Medidas de privacidad</h3>
+<ul>
+<li>Las notas clínicas solo son accesibles desde la cuenta de la consulta. Todos los profesionales de una misma consulta comparten el acceso de esa cuenta: el filtrado por profesional que muestra el panel es una función de organización, no una barrera de seguridad. El acceso individual por profesional está en desarrollo.</li>
+<li>Agenda, pacientes e historiales están aislados por consulta mediante RLS.</li>
+<li>El asistente de WhatsApp no recibe las notas clínicas: solo gestiona citas, bonos y consultas administrativas.</li>
+<li>El asistente está configurado para no mencionar psicología ni términos clínicos y para derivar al profesional si detecta malestar emocional.</li>
+<li>Los mensajes de seguimiento los redacta íntegramente el profesional.</li>
+</ul>
+<h3>10.2 Responsabilidades de la consulta</h3>
+<ul>
+<li>Obtener consentimiento explícito antes de crear la ficha e informar al paciente de que el asistente envía a un proveedor de IA en EE. UU. el contenido de sus mensajes y los datos de citas indicados en el apartado 5.</li>
+<li>No compartir credenciales con personas no autorizadas, obtener el consentimiento de padres o tutores en el caso de menores y notificar incidentes de seguridad en 24 horas.</li>
+</ul>
+<h3>10.3 Responsabilidades de ZEVORA</h3>
+<ul>
+<li>Tratar los datos clínicos únicamente para la gestión de la consulta y no acceder a las notas clínicas salvo que sea imprescindible para resolver una incidencia técnica.</li>
+<li>Eliminar los datos clínicos en un máximo de 30 días desde la baja.</li>
+</ul>
+<p class="meta">Nota deontológica: PsicoIA está diseñado para respetar el Código Deontológico del Psicólogo, pero la responsabilidad última del secreto profesional corresponde siempre al psicólogo colegiado.</p>
+
+<h2 id="s11">11. Cookies y almacenamiento</h2>
+<p>Usamos únicamente almacenamiento técnico esencial (cookies y almacenamiento de sesión del navegador). No usamos cookies de seguimiento ni publicidad.</p>
+<table>
+<tr><th>Nombre</th><th>Finalidad</th><th>Duración</th></tr>
+<tr><td>reservia_token · fisioia_token · psicoia_token · barberia_token</td><td>Sesión autenticada en el panel del servicio</td><td>Sesión</td></tr>
+<tr><td>*_recovery_token</td><td>Recuperación de contraseña</td><td>Sesión</td></tr>
+<tr><td>_vercel_*</td><td>Optimización del hosting</td><td>30 días</td></tr>
+</table>
+<p>Al usar la función <em>Conectar WhatsApp</em> en el panel se carga el componente de inicio de sesión de Meta (SDK de Facebook), que puede utilizar sus propias cookies conforme a la política de Meta. Solo se carga dentro del panel de clientes, no en la web pública.</p>
+
+<h2 id="s12">12. Menores de edad</h2>
+<p>Los servicios están dirigidos exclusivamente a profesionales mayores de 18 años. Para pacientes menores, la clínica o consulta es responsable de obtener el consentimiento de los padres o tutores legales.</p>
+
+<h2 id="s13">13. Cambios en esta política y evolución del servicio</h2>
+<p>Los cambios sustanciales se comunicarán por email con al menos 30 días de antelación. Si incorporamos un tratamiento nuevo (por ejemplo, nuevas funciones del asistente de voz o nuevos proveedores), actualizaremos esta política antes de activarlo. La versión vigente está siempre en esta dirección.</p>
+<p class="meta"><strong>Versión 3.3 (18 de diciembre de 2026):</strong> se añade el apartado de datos obtenidos de Meta/WhatsApp y los permisos solicitados; se aclaran los papeles de responsable y encargado; se ajustan los plazos de eliminación y conservación fiscal; se detalla la suspensión por impago y la carga del SDK de Meta; se incluye la identificación fiscal (NIF) del titular, conforme a la LSSI.</p>
+
+<h2 id="s14">14. Legislación aplicable y contacto</h2>
+<ul>
+<li>Reglamento (UE) 2016/679 (RGPD) y Ley Orgánica 3/2018 (LOPDGDD).</li>
+<li>Ley 34/2002 de Servicios de la Sociedad de la Información (LSSI) y Directiva 2002/58/CE (ePrivacidad).</li>
+<li>Código Deontológico del Psicólogo (aplicable a PsicoIA).</li>
+</ul>
+<p>Jurisdicción: Juzgados y Tribunales de Ávila (España), sin perjuicio de los derechos que la ley reconozca a los consumidores.</p>
+<table>
+<tr><td style="width:34%"><strong>Privacidad y derechos</strong></td><td><a href="mailto:hola@zevorasystems.com">hola@zevorasystems.com</a></td></tr>
+<tr><td><strong>ReservIA · FisioIA · PsicoIA</strong></td><td>reservia@zevorasystems.com · fisioia@zevorasystems.com · psicoia@zevorasystems.com</td></tr>
+<tr><td><strong>Eliminación de datos</strong></td><td><a href="/eliminar-datos">zevorasystems.com/eliminar-datos</a></td></tr>
+<tr><td><strong>Reclamaciones</strong></td><td>Agencia Española de Protección de Datos — www.aepd.es</td></tr>
+</table>
+</div>
+
+<footer>
+  <a href="/politica-privacidad.pdf" target="_blank">Descargar en PDF</a>
+  <a href="/eliminar-datos">Eliminar mis datos</a>
+  <div style="margin-top:1rem">© 2026 ZEVORA Systems</div>
+</footer>
+</body>
+</html>
