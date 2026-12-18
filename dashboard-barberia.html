@@ -712,7 +712,7 @@ async function loadBarberia(){
     // Precio suscripción
     var cupon = (BARBERIA.cupon_aplicado||'').toUpperCase();
     var gratisForever = cupon.indexOf('DEMO')!==-1||cupon.indexOf('TEST')!==-1||cupon.indexOf('100')!==-1;
-    document.getElementById('precio-suscripcion').textContent = gratisForever ? '0,00€' : '19,99€';
+    document.getElementById('precio-suscripcion').textContent = gratisForever ? '0,00€' : '29,99€';
   }
 }
 
@@ -1170,7 +1170,7 @@ function renderFacturasSuscripcion(){
   var ahora=new Date(), MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   var alta=BARBERIA.created_at?new Date(BARBERIA.created_at):ahora;
   var cupon=(BARBERIA.cupon_aplicado||'').toUpperCase();
-  var mesesGratis=cupon.indexOf('BIENVENIDA')!==-1?2:0;
+  var mesesGratis=(/BIENVENIDA/.test(cupon)?2:(/1MES/.test(cupon)?1:0));
   var gratisForever=cupon.indexOf('DEMO')!==-1||cupon.indexOf('TEST')!==-1||cupon.indexOf('100')!==-1;
   var out='';
   for(var i=0;i<12;i++){

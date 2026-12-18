@@ -1187,7 +1187,7 @@ function renderFacturasSuscripcion(){
   // Detectar tipo de cupón
   var mesesGratis = 0;
   var gratisParaSiempre = false;
-  if(cupon.indexOf('BIENVENIDA') !== -1) mesesGratis = 2;
+  if(/BIENVENIDA/.test(cupon)) mesesGratis = 2; else if(/1MES/.test(cupon)) mesesGratis = 1;
   if(cupon.indexOf('DEMO') !== -1 || cupon.indexOf('TEST') !== -1 || cupon.indexOf('100') !== -1) gratisParaSiempre = true;
   // Si precio_mensual_real está guardado y es 0, también es gratis
   if(CONSULTA.precio_mensual_real !== undefined && CONSULTA.precio_mensual_real === 0) gratisParaSiempre = true;
@@ -1561,7 +1561,7 @@ function descargarFacturaMes(mes,anio,num,totalNum,esGratis){
   h+='<div><div class="inv-title">FACTURA</div><div class="inv-meta">N.º '+num+'<br>Fecha: '+fecha+'</div></div></div>';
   h+='<div class="client-sec"><div><div class="lbl">Facturar a</div><div class="cli-name">'+nombre+'</div><div class="cli-det">'+(nif?'NIF/CIF: '+nif+'<br>':'')+dir+'</div></div>';
   h+='<div style="text-align:right"><div class="lbl">Periodo de servicio</div><div style="font-size:13px;font-weight:700">'+mes+' '+anio+'</div></div></div>';
-  if(esGratis) h+='<div class="promo">🎉 Mes promocional gratuito — Oferta BIENVENIDA-PSICO2M. Sin cargo este periodo.</div>';
+  if(esGratis) h+='<div class="promo">🎉 Mes promocional gratuito — código de bienvenida aplicado. Sin cargo este periodo.</div>';
   h+='<div class="table-sec"><table><thead><tr><th>Concepto</th><th>Cant.</th><th>P. Unit.</th><th>Importe</th></tr></thead><tbody>';
   h+='<tr><td>PsicoIA — Plan Base ('+mes+' '+anio+')</td><td>1</td><td style="text-align:right;color:#6B6B80">'+baseUnit+' EUR</td><td style="text-align:right;font-weight:700">'+baseUnit+' EUR</td></tr>';
   h+='</tbody></table></div>';
@@ -1579,7 +1579,7 @@ function descargarFacturaSuscripcion(){
   var meses=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   var alta=CONSULTA&&CONSULTA.created_at?new Date(CONSULTA.created_at):ahora;
   var cupon=(CONSULTA?(CONSULTA.cupon_aplicado||''):'').toUpperCase();
-  var mesesGratis = cupon.indexOf('BIENVENIDA') !== -1 ? 2 : 0;
+  var mesesGratis = (/BIENVENIDA/.test(cupon)?2:(/1MES/.test(cupon)?1:0));
   var gratisParaSiempre = cupon.indexOf('DEMO') !== -1 || cupon.indexOf('TEST') !== -1 || cupon.indexOf('100') !== -1;
   var diffMeses=(ahora.getFullYear()-alta.getFullYear())*12+(ahora.getMonth()-alta.getMonth());
   var esGratis = gratisParaSiempre || diffMeses < mesesGratis;

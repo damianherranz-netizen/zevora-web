@@ -1151,9 +1151,9 @@ async function abrirPortal(){
 async function loadSuscripcion(){
   var promoEl=document.getElementById('promo-info');
   var cupon=RESTAURANT?RESTAURANT.cupon_aplicado||'':'';
-  var mesesGratis=(cupon.toUpperCase().indexOf('BIENVENIDA')!==-1)?2:0;
+  var mesesGratis=(/BIENVENIDA/.test(cupon.toUpperCase())?2:(/1MES/.test(cupon.toUpperCase())?1:0));
   if(mesesGratis>0){
-    promoEl.innerHTML='<div style="background:var(--wine-dim);border:1px solid rgba(0,200,150,0.2);border-radius:8px;padding:12px;font-size:12px;color:var(--amber);font-weight:600">🎉 '+mesesGratis+' meses gratis activos<br><span style="font-size:10px;color:var(--muted2);font-weight:400">Cupón: '+cupon+'</span></div>';
+    promoEl.innerHTML='<div style="background:var(--wine-dim);border:1px solid rgba(0,200,150,0.2);border-radius:8px;padding:12px;font-size:12px;color:var(--amber);font-weight:600">🎉 '+mesesGratis+(mesesGratis===1?' mes gratis activo':' meses gratis activos')+'<br><span style="font-size:10px;color:var(--muted2);font-weight:400">Cupón: '+cupon+'</span></div>';
   }else{
     promoEl.innerHTML='<div style="font-size:12px;color:var(--muted2)">Sin promoción activa</div>';
   }
@@ -1167,7 +1167,7 @@ function renderFacturasSuscripcion(){
   var ahora=new Date();
   var alta=RESTAURANT.created_at?new Date(RESTAURANT.created_at):ahora;
   var cupon=RESTAURANT.cupon_aplicado||'';
-  var mesesGratis=(cupon.toUpperCase().indexOf('BIENVENIDA')!==-1)?2:0;
+  var mesesGratis=(/BIENVENIDA/.test(cupon.toUpperCase())?2:(/1MES/.test(cupon.toUpperCase())?1:0));
   var out='';
   for(var i=0;i<12;i++){
     var d=new Date(ahora.getFullYear(),ahora.getMonth()-i,1);
