@@ -362,7 +362,7 @@ window.fbAsyncInit = function() {
             <div style="font-size:12px;color:var(--muted2);margin-top:4px">Sin permanencia · Cancelación en cualquier momento</div>
           </div>
           <div style="text-align:right">
-            <div style="font-size:22px;font-weight:900;color:var(--red)" id="precio-suscripcion">19,99€</div>
+            <div style="font-size:22px;font-weight:900;color:var(--red)" id="precio-suscripcion">29,99€</div>
             <div style="font-size:11px;color:var(--muted2)">/mes</div>
           </div>
         </div>
@@ -1178,7 +1178,7 @@ function renderFacturasSuscripcion(){
     if(d<new Date(alta.getFullYear(),alta.getMonth(),1)) break;
     var diffM=(d.getFullYear()-alta.getFullYear())*12+(d.getMonth()-alta.getMonth());
     var gratis=gratisForever||diffM<mesesGratis;
-    var total=gratis?'0,00':'19,99';
+    var total=gratis?'0,00':'29,99';
     var num='BARB-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+'-'+(BARBERIA_ID||'').substr(-4).toUpperCase();
     var badge=gratis?'<span style="background:rgba(34,197,94,0.1);color:var(--green);border-radius:20px;padding:2px 8px;font-size:9px;font-weight:700">GRATIS</span>':'';
     out+='<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)"><div><div style="font-size:12px;font-weight:700;color:var(--text)">'+num+' '+badge+'</div><div style="font-size:11px;color:var(--muted2)">'+MESES[d.getMonth()]+' '+d.getFullYear()+' · BarberIA Plan Base</div></div><div style="text-align:right"><div style="font-size:15px;font-weight:800;color:var(--text)">'+total+'€</div></div></div>';
