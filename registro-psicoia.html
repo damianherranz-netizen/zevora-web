@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PsicoIA — Registro de consulta</title>
-<meta name="description" content="Activa PsicoIA en tu consulta. 2 meses gratis con el código BIENVENIDA-PSICO2M.">
+<meta name="description" content="Activa PsicoIA en tu consulta. 1 mes gratis con tu primera suscripción: introduce el código PSICO1MES al pagar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
@@ -89,14 +89,6 @@ input.error,select.error{border-color:var(--red)}
 .mutua-check::before{content:'○';font-size:14px;color:#CBD5E1;transition:all 0.15s}
 .mutua-check.selected::before{content:'✓';color:var(--purple)}
 
-/* CÓDIGO PROMO */
-.promo-wrapper{display:flex;gap:8px}
-.promo-wrapper input{flex:1}
-.btn-promo{background:var(--purple);color:white;border:none;border-radius:8px;padding:10px 18px;font-size:0.82rem;font-weight:700;cursor:pointer;font-family:var(--font);white-space:nowrap;transition:background 0.2s}
-.btn-promo:hover{background:var(--purple-mid)}
-.promo-ok{font-size:0.82rem;color:var(--purple);font-weight:600;margin-top:6px;display:none}
-.promo-ok::before{content:'✓ '}
-.promo-err{font-size:0.82rem;color:var(--red);margin-top:6px;display:none}
 
 /* BOTÓN SUBMIT */
 .btn-submit{width:100%;background:var(--grad-purple);color:white;border:none;border-radius:10px;padding:16px;font-size:1rem;font-weight:800;cursor:pointer;font-family:var(--font);transition:all 0.25s;margin-top:1.5rem;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 20px rgba(91,44,141,0.3)}
@@ -259,22 +251,8 @@ input.error,select.error{border-color:var(--red)}
         </div>
       </div>
 
-      <!-- CÓDIGO PROMOCIONAL -->
-      <div class="form-section">
-        <div class="form-section-title">Código promocional</div>
-        <div class="form-group">
-          <label>Código (opcional)</label>
-          <div class="promo-wrapper">
-            <input type="text" id="cupon" placeholder="BIENVENIDA-PSICO2M" style="text-transform:uppercase">
-            <button type="button" class="btn-promo" onclick="aplicarCupon()">Aplicar</button>
-          </div>
-          <div class="promo-ok" id="promo-ok">Código aplicado — 2 meses gratis</div>
-          <div class="promo-err" id="promo-err">Código no válido</div>
-        </div>
-      </div>
-
       <button type="submit" class="btn-submit" id="btn-submit">
-        <span id="btn-text">Empezar — 49,99€/mes</span>
+        <span id="btn-text">Continuar al pago — 49,99€/mes</span>
       </button>
 
       <p class="form-legal">
@@ -290,9 +268,8 @@ input.error,select.error{border-color:var(--red)}
   <div class="sidebar-card">
     <div class="precio-box">
       <div class="precio-badge">Plan Base — Todo incluido</div>
-      <div class="precio-old">69,99€/mes</div>
       <div class="precio-big">49,99€ <span>/ mes</span></div>
-      <div class="oferta-box">🎉 2 meses gratis con código <strong>BIENVENIDA-PSICO2M</strong></div>
+      <div class="oferta-box">🎁 1 mes gratis con tu primera suscripción. En el pago con tarjeta, escribe el código <strong>PSICO1MES</strong></div>
       <ul class="precio-feats">
         <li>Agente IA en WhatsApp 24 horas</li>
         <li>Gestión completa de citas y agenda</li>
@@ -331,11 +308,9 @@ input.error,select.error{border-color:var(--red)}
 <script>
 var trabajaAseguradoras = false;
 var aseguradorasSeleccionadas = [];
-var cuponAplicado = '';
 
 var SUPABASE_URL  = 'https://wqbmznfsprgiofptoepr.supabase.co';
 var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndxYm16bmZzcHJnaW9mcHRvZXByIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0Njg1OTMsImV4cCI6MjA5MjA0NDU5M30.8U63oSAdBB4UhcainuMO55QP93OaopRD5L3HLCCArV0';
-var CODIGOS_VALIDOS = ['BIENVENIDA-PSICO2M'];
 
 var DIAS_CONFIG = [
   {id:'lunes',     label:'Lunes',     activo:true,  ini:'09:00', fin:'20:00'},
@@ -419,24 +394,6 @@ function toggleMutua(el, nombre) {
   }
 }
 
-function aplicarCupon() {
-  var codigo = document.getElementById('cupon').value.trim().toUpperCase();
-  var ok  = document.getElementById('promo-ok');
-  var err = document.getElementById('promo-err');
-  var btn = document.getElementById('btn-text');
-  ok.style.display = 'none';
-  err.style.display = 'none';
-  if (CODIGOS_VALIDOS.indexOf(codigo) !== -1) {
-    cuponAplicado = codigo;
-    ok.style.display = 'block';
-    btn.textContent = 'Empezar — 2 meses gratis';
-  } else {
-    cuponAplicado = '';
-    err.style.display = 'block';
-    btn.textContent = 'Empezar — 49,99€/mes';
-  }
-}
-
 function mostrarError(id, show) {
   document.getElementById(id).style.display = show ? 'block' : 'none';
 }
@@ -463,10 +420,6 @@ function validar() {
 document.addEventListener('DOMContentLoaded', function() {
   initHorarioBuilder();
 
-  var params = new URLSearchParams(window.location.search);
-  var c = params.get('cupon');
-  if (c) { document.getElementById('cupon').value = c.toUpperCase(); aplicarCupon(); }
-
   document.getElementById('registro-form').addEventListener('submit', function(e) {
     e.preventDefault();
     if (!validar()) return;
@@ -488,7 +441,7 @@ document.addEventListener('DOMContentLoaded', function() {
       precio_sesion:     document.getElementById('precio_sesion').value,
       trabaja_aseguradoras: trabajaAseguradoras ? 'true' : 'false',
       aseguradoras:      aseguradorasSeleccionadas.join(','),
-      cupon:             cuponAplicado,
+      cupon:             '',
       horario_semanal:   getHorarioJSON()
     };
 
