@@ -654,7 +654,7 @@ const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFz
 var TOKEN = null, RESTAURANT_ID = null, RESTAURANT = null;
 
 var WA_APP_ID = '27526457713651257';
-var WA_CONFIG_ID = '1321953826177041';
+var WA_CONFIG_ID = '1716212193559974';
 
 // Datos que llegan vía postMessage directo de Meta al completar el Embedded
 // Signup (phone_number_id, waba_id). Reemplaza la búsqueda por Graph API
@@ -714,7 +714,7 @@ function iniciarEmbeddedSignup(){
     } else {
       console.log('Embedded Signup cancelado o fallido');
     }
-  }, { config_id: WA_CONFIG_ID, response_type: 'code', override_default_response_type: true, extras: { sessionInfoVersion: '3' } });
+  }, { config_id: WA_CONFIG_ID, response_type: 'code', override_default_response_type: true, extras: {} });
 }
 
 // El postMessage de Meta con phone_number_id/waba_id normalmente llega ANTES
